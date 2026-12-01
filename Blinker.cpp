@@ -22,10 +22,11 @@ int Blinker::handle(void) {
         digitalWrite(_pin, !digitalRead(_pin));
         retval = true;
     }
-  void Blinker::begin() {
-    pinMode(_pin, OUTPUT);
-    _volgendeBlink = millis() + _startVertraging;
-}
+ 
     return retval;
 }
 
+ void Blinker::begin() {
+    pinMode(_pin, OUTPUT);
+    _volgendeBlink = millis() + _startVertraging;
+}
