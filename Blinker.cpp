@@ -10,7 +10,9 @@ Blinker::Blinker(int pin, unsigned long interval, unsigned long startVertraging 
 
     pinMode(_pin, OUTPUT);
 }
-
+void Blinker::update() {
+    handle();
+}
 int Blinker::handle(void) {
     unsigned long nu = millis();
     int retval = false;
