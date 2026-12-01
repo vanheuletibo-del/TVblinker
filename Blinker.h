@@ -15,6 +15,8 @@
             // ~Blinker() ;         //Destructor
 
             int handle();
+            void begin();
+            void update();
     };
 
 #endif
