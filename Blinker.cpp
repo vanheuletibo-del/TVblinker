@@ -2,7 +2,7 @@
 #include <Blinker.h>
 
                         
-Blinker::Blinker(int pin, unsigned long interval, unsigned long startVertraging = 0) {
+Blinker::Blinker(int pin, unsigned long interval, unsigned long startVertraging) {
     _pin = pin;
     _interval = interval;
     _startVertraging = startVertraging;
@@ -22,6 +22,10 @@ int Blinker::handle(void) {
         digitalWrite(_pin, !digitalRead(_pin));
         retval = true;
     }
+  void Blinker::begin() {
+    pinMode(_pin, OUTPUT);
+    _volgendeBlink = millis() + _startVertraging;
+}
     return retval;
 }
 
